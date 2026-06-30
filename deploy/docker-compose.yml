@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  unlimited-ocr:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: unlimited-ocr-server:latest
+    container_name: unlimited-ocr
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # 持久化模型（首次启动需要下载，可注释掉用自动下载）
+      - model-data:/app/models
+      # 可选：挂载测试图片
+      - ./test_images:/app/test_images:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=0
+      - TRANSFORMERS_OFFLINE=1
+      - UNLIMITED_OCR_MODEL_DIR=/app/models/unlimited-ocr
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s  # 模型加载需要 51s
+
+volumes:
+  model-data:
+    driver: local

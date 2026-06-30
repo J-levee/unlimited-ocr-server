@@ -1,0 +1,36 @@
+# requirements.txt for unlimited-ocr-server
+# 完整版本（含 flash-attn，编译耗时 30+ 分钟，建议用预编译 wheel）
+
+# 核心深度学习
+torch>=2.1.0
+torchvision>=0.16.0
+transformers>=4.39.0
+accelerate>=0.27.0
+safetensors>=0.4.0
+
+# 模型特有
+# flash-attn: 性能优化，可选但强烈推荐
+# 安装失败时改用 requirements-no-flash.txt
+flash-attn==2.7.4.post1
+sentencepiece>=0.1.99
+tokenizers>=0.15.0
+protobuf
+einops
+
+# Web 服务
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+pydantic>=2.6.0
+
+# 工具
+requests>=2.31.0
+Pillow>=10.0.0
+huggingface-hub>=0.22.0
+tqdm>=4.66.0
+
+# 显存监控
+nvidia-ml-py3>=7.352.0
+
+# 异步任务
+aiofiles>=23.2.1
